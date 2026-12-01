@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kutubxona boshqaruv tizimi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- KIRISH VA RO'YXATDAN O'TISH -->
+    <div id="authSection" class="auth-container">
+        <div class="auth-box">
+            <h2>📚 Kutubxonaga xush kelibsiz!</h2>
+            <p>Tizimdan foydalanish uchun hisobingizga kiring.</p>
+
+            <h3>Tizimga kirish</h3>
+            <input type="text" id="loginUsername" placeholder="Foydalanuvchi nomi">
+            <input type="password" id="loginPassword" placeholder="Parol">
+            <button id="loginButton">Kirish</button>
+
+            <hr>
+
+            <h3>Ro'yxatdan o'tish</h3>
+            <input type="text" id="registerUsername" placeholder="Yangi foydalanuvchi nomi">
+            <input type="password" id="registerPassword" placeholder="Yangi parol">
+            <button id="registerButton">Ro'yxatdan o'tish</button>
+
+            <p id="authMessage"></p>
+        </div>
+    </div>
+
+    <!-- SAYTNING YUQORI QISMI -->
+    <header>
+        <div class="header-title">
+            <h1>📚 Library Management System</h1>
+            <p>Kutubxona kitoblarini boshqarish tizimi</p>
+        </div>
+
+        <!-- FOYDALANUVCHI PROFILI -->
+        <div class="profile-card">
+            <div class="profile-avatar" id="profileAvatar">👤</div>
+
+            <div class="profile-details">
+                <span class="profile-label">Xush kelibsiz!</span>
+                <strong id="profileUsername">Mehmon</strong>
+                <span id="profileRole" class="profile-role">Foydalanuvchi</span>
+            </div>
+
+            <button id="logoutButton" onclick="logout()">
+                <span>↪</span> Chiqish
+            </button>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ADMIN PANELI -->
+        <section id="adminPanel" style="display: none;">
+            <h2>⚙️ Admin paneli</h2>
+
+            <div class="admin-statistics">
+                <div class="admin-card">
+                    <h3>Jami kitoblar</h3>
+                    <p id="adminBookCount">0</p>
+                </div>
+
+                <div class="admin-card">
+                    <h3>Foydalanuvchilar soni</h3>
+                    <p id="adminUserCount">0</p>
+                </div>
+            </div>
+
+            <h3>Ro'yxatdan o'tgan foydalanuvchilar</h3>
+            <ul id="adminUserList"></ul>
+
+            <h3>📚 Kitob olish so'rovlari</h3>
+            <div id="adminRentalRequests"></div>
+        </section>
+
+        <!-- ASOSIY BO'LIM -->
+        <section class="container">
+
+            <h2>Kitoblar ro'yxati</h2>
+
+            <!-- QIDIRUV -->
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Kitob nomi yoki muallifini qidiring..."
+            >
+
+            <!-- JANR BO'YICHA SARALASH -->
+            <select id="genreFilter">
+                <option value="">Barcha janrlar</option>
+                <option value="Roman">Roman</option>
+                <option value="Sarguzasht">Sarguzasht</option>
+                <option value="Tarixiy">Tarixiy</option>
+                <option value="Ilmiy">Ilmiy</option>
+            </select>
+
+            <!-- KITOBLAR SONI -->
+            <div class="book-counter">
+                <h3>Jami kitoblar: <span id="bookCount">0</span></h3>
+            </div>
+
+            <!-- STATISTIKA -->
+            <div class="statistics">
+                <div class="stat-card">
+                    <h3>Jami kitoblar</h3>
+                    <p id="totalBooks">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Janrlar soni</h3>
+                    <p id="totalGenres">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Mualliflar soni</h3>
+                    <p id="totalAuthors">0</p>
+                </div>
+            </div>
+
+            <!-- YANGI KITOB QO'SHISH -->
+            <h3>Yangi kitob qo'shish</h3>
+
+            <input type="text" id="bookName" placeholder="Kitob nomi">
+            <input type="text" id="authorName" placeholder="Muallif">
+            <input type="text" id="bookGenre" placeholder="Janri">
+
+            <textarea
+                id="bookDescription"
+                placeholder="Kitob haqida qisqacha ma'lumot yozing..."
+                rows="4"
+            ></textarea>
+
+            <label for="bookImage">Kitob muqovasi:</label>
+            <input type="file" id="bookImage" accept="image/*">
+
+            <button id="addButton">Kitob qo'shish</button>
+
+            <!-- SEVIMLI KITOBLAR -->
+            <section class="favorites-section">
+                <h2>❤️ Sevimli kitoblarim</h2>
+                <div id="favoriteList"></div>
+            </section>
+
+            <!-- KITOB SO'ROVLARI -->
+            <section class="my-rentals-section">
+                <h2>📖 Kitob olish so'rovlarim</h2>
+                <div id="myRentalRequests"></div>
+            </section>
+
+            <!-- MAVJUD KITOBLAR -->
+            <h3>Mavjud kitoblar</h3>
+            <div id="bookList"></div>
+
+        </section>
+    </main>
+
+    <!-- KITOB HAQIDA BATAFSIL MA'LUMOT -->
+    <div id="bookModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">
+                &times;
+            </span>
+            <div id="modalBookInfo"></div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 Kutubxona boshqaruv tizimi</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,943 @@
+
+/* =========================================
+   1. UMUMIY SOZLAMALAR
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --dark: #35251D;
+    --brown: #513827;
+    --wood: #76513B;
+    --light-wood: #98704E;
+    --cream: #F7F0E4;
+    --paper: #EADCC6;
+    --olive: #69734C;
+    --text: #382D25;
+    --muted: #817366;
+    --border: #DFCEB6;
+    --white: #FFFCF6;
+    --red: #B7473E;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background:
+        radial-gradient(circle at 10% 10%, rgba(152,112,78,0.10), transparent 25%),
+        radial-gradient(circle at 90% 80%, rgba(105,115,76,0.09), transparent 25%),
+        linear-gradient(135deg, #F5EBDD, #E9DCC5);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+/* =========================================
+   2. YUQORI QISM
+========================================= */
+
+header {
+    background: linear-gradient(120deg, #35251D, #76513B);
+    color: var(--cream);
+    text-align: center;
+    padding: 35px 20px;
+    box-shadow: 0 5px 20px rgba(53,37,29,0.25);
+    border-bottom: 5px solid var(--light-wood);
+}
+
+.header-title h1 {
+    font-family: Georgia, serif;
+    font-size: 36px;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+    text-shadow: 2px 3px 8px rgba(0,0,0,0.25);
+}
+
+.header-title p {
+    color: #EADCC6;
+    font-size: 16px;
+}
+
+/* =========================================
+   3. YANGI PROFIL DIZAYNI
+========================================= */
+
+.profile-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    width: fit-content;
+    max-width: 100%;
+    margin: 25px auto 0;
+    padding: 13px 20px;
+    background: rgba(255,252,246,0.12);
+    border: 1px solid rgba(255,252,246,0.25);
+    border-radius: 18px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 5px 18px rgba(0,0,0,0.12);
+}
+
+.profile-avatar {
+    width: 55px;
+    height: 55px;
+    min-width: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #EADCC6, #BFA17D);
+    color: var(--dark);
+    border-radius: 50%;
+    font-size: 27px;
+    border: 3px solid rgba(255,255,255,0.5);
+}
+
+.profile-details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    min-width: 110px;
+}
+
+.profile-label {
+    color: #D9C5A9;
+    font-size: 12px;
+}
+
+#profileUsername {
+    color: #FFDCAD;
+    font-size: 17px;
+    overflow-wrap: anywhere;
+}
+
+.profile-role {
+    display: inline-block;
+    background: var(--olive);
+    color: white;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+/* =========================================
+   4. CHIQISH TUGMASI
+========================================= */
+
+#logoutButton {
+    width: auto;
+    padding: 10px 17px;
+    background: #A74439;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    margin: 0;
+}
+
+#logoutButton:hover {
+    background: #85362F;
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   5. ASOSIY KONTEYNER
+========================================= */
+
+main {
+    width: 100%;
+    padding: 1px 15px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 35px auto;
+    background: var(--white);
+    padding: 35px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    box-shadow: 0 12px 35px rgba(53,37,29,0.12);
+}
+
+h2 {
+    color: var(--dark);
+    font-family: Georgia, serif;
+    font-size: 27px;
+    margin-bottom: 22px;
+    padding-bottom: 12px;
+}
+
+h2::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 3px;
+    background: var(--light-wood);
+    border-radius: 5px;
+    margin-top: 9px;
+}
+
+h3 {
+    color: var(--wood);
+    margin-top: 25px;
+    margin-bottom: 15px;
+}
+
+/* =========================================
+   6. INPUT VA TEXTAREA
+========================================= */
+
+input,
+textarea,
+select {
+    font-family: inherit;
+}
+
+input,
+textarea,
+#genreFilter {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 15px;
+    outline: none;
+    background: var(--white);
+    color: var(--text);
+    transition: 0.3s;
+}
+
+input:focus,
+textarea:focus,
+#genreFilter:focus {
+    border-color: var(--wood);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(152,112,78,0.13);
+}
+
+textarea {
+    resize: vertical;
+}
+
+#bookImage {
+    padding: 12px;
+    background: #FBF7EF;
+}
+
+/* =========================================
+   7. TUGMALAR
+========================================= */
+
+button {
+    background: linear-gradient(135deg, #76513B, #513827);
+    color: white;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: linear-gradient(135deg, #98704E, #684832);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(53,37,29,0.18);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+/* =========================================
+   8. ADMIN PANELI
+========================================= */
+
+#adminPanel {
+    max-width: 1100px;
+    background: var(--white);
+    padding: 30px;
+    margin: 30px auto;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: 0 5px 20px rgba(53,37,29,0.08);
+}
+
+#adminPanel h2 {
+    border-bottom: 2px solid var(--paper);
+}
+
+.admin-statistics {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.admin-card {
+    background: linear-gradient(135deg, #EADCC6, #F7F0E4);
+    padding: 22px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    flex: 1;
+    min-width: 180px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.admin-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 22px rgba(53,37,29,0.13);
+}
+
+.admin-card h3 {
+    color: var(--dark);
+    margin: 0;
+}
+
+.admin-card p {
+    font-size: 30px;
+    font-weight: bold;
+    color: var(--wood);
+    margin-top: 10px;
+}
+
+#adminUserList {
+    padding-left: 25px;
+}
+
+#adminUserList li {
+    padding: 10px;
+    border-bottom: 1px solid var(--border);
+}
+
+/* =========================================
+   9. KITOBLAR HISOBLAGICHI
+========================================= */
+
+.book-counter {
+    background: linear-gradient(135deg, #EADCC6, #F8F1E6);
+    padding: 22px;
+    margin: 20px 0;
+    border-radius: 13px;
+    text-align: center;
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--wood);
+}
+
+.book-counter h3 {
+    color: var(--dark);
+    font-size: 21px;
+    margin: 0;
+}
+
+#bookCount {
+    color: var(--wood);
+    font-size: 30px;
+    font-weight: bold;
+}
+
+/* =========================================
+   10. STATISTIKA
+========================================= */
+
+.statistics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 22px 0;
+}
+
+.stat-card {
+    background: #F7F0E4;
+    padding: 22px;
+    border-radius: 13px;
+    text-align: center;
+    border: 1px solid var(--border);
+    box-shadow: 0 3px 10px rgba(53,37,29,0.06);
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 7px 16px rgba(53,37,29,0.1);
+}
+
+.stat-card h3 {
+    color: var(--brown);
+    font-size: 16px;
+    margin: 0;
+}
+
+.stat-card p {
+    color: var(--wood);
+    font-size: 29px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* =========================================
+   11. KITOBLAR JAVONI
+========================================= */
+
+#bookList {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+    margin-top: 22px;
+    background: linear-gradient(180deg, #E9D7BC, #C9A982);
+    padding: 25px;
+    border: 8px solid var(--wood);
+    border-radius: 12px;
+    box-shadow:
+        inset 0 0 15px rgba(53,37,29,0.2),
+        0 8px 18px rgba(53,37,29,0.15);
+}
+
+#bookList::after {
+    content: "";
+    display: block;
+    height: 14px;
+    background: linear-gradient(90deg, #513827, #98704E, #513827);
+    border-radius: 3px;
+    grid-column: 1 / -1;
+    box-shadow: 0 5px 8px rgba(0,0,0,0.2);
+}
+
+.book-card {
+    position: relative;
+    overflow: hidden;
+    background: #FFFCF6;
+    border: 2px solid #98704E;
+    border-top: 5px solid var(--wood);
+    border-radius: 9px;
+    padding: 18px;
+    box-shadow: 3px 5px 8px rgba(53,37,29,0.2);
+    transition: 0.3s;
+}
+
+.book-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: var(--olive);
+}
+
+.book-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 22px rgba(53,37,29,0.22);
+}
+
+.book-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    background: #F1E6D5;
+    padding: 10px;
+    border-radius: 7px;
+    border: 1px solid #D9C5A9;
+    margin-bottom: 12px;
+}
+
+.book-card h4 {
+    color: var(--dark);
+    font-family: Georgia, serif;
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.book-card p {
+    margin-bottom: 8px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.book-card button {
+    margin-top: 9px;
+    margin-right: 4px;
+    border-radius: 8px;
+    font-size: 13px;
+    padding: 10px 14px;
+}
+
+.book-card .edit-btn {
+    background: #B88645;
+}
+
+.book-card .edit-btn:hover {
+    background: #966A35;
+}
+
+.book-card .delete-btn {
+    background: var(--red);
+}
+
+.book-card .delete-btn:hover {
+    background: #92352F;
+}
+
+.details-btn {
+    background: var(--olive);
+}
+
+.details-btn:hover {
+    background: #505B38;
+}
+
+/* =========================================
+   12. SEVIMLI KITOBLAR
+========================================= */
+
+.favorites-section,
+.my-rentals-section {
+    background: linear-gradient(145deg, #F8F1E6, #F1E6D5);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+    margin: 25px 0;
+    box-shadow: 0 5px 15px rgba(53,37,29,0.06);
+}
+
+.favorites-section h2,
+.my-rentals-section h2 {
+    color: var(--dark);
+    font-size: 23px;
+    border-bottom: 2px solid var(--paper);
+    padding-bottom: 12px;
+}
+
+/* Yurakcha tugmasi */
+#bookList .favorite-btn {
+    width: 43px;
+    height: 43px;
+    padding: 0;
+    border-radius: 50%;
+    background: #F1E6D5;
+    color: #B7473E;
+    border: 1px solid #D9B8A5;
+    font-size: 21px;
+    box-shadow: 0 3px 8px rgba(53,37,29,0.12);
+}
+
+#bookList .favorite-btn:hover {
+    background: #F5DAD5;
+    transform: scale(1.1);
+}
+
+#favoriteList .favorite-btn {
+    background: #B7473E;
+    color: white;
+    margin-top: 8px;
+}
+
+#favoriteList .favorite-btn:hover {
+    background: #92352F;
+}
+
+@keyframes heartPop {
+    0% { transform: scale(1); }
+    35% { transform: scale(1.4); }
+    65% { transform: scale(0.85); }
+    100% { transform: scale(1); }
+}
+
+.heart-pop {
+    animation: heartPop 0.35s ease;
+}
+
+/* =========================================
+   13. KITOB SO'ROVLARI
+========================================= */
+
+#adminRentalRequests,
+#myRentalRequests {
+    background: #FBF7EF;
+    border-radius: 10px;
+    padding: 15px;
+    border: 1px solid var(--border);
+    margin-top: 12px;
+}
+
+/* =========================================
+   14. KITOB TAVSIFI
+========================================= */
+
+#bookDescription {
+    font-family: Arial, sans-serif;
+    min-height: 90px;
+}
+
+.book-description {
+    background: #F1E6D5;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 20px;
+    text-align: left;
+}
+
+.book-description h3 {
+    color: var(--dark);
+    margin-bottom: 10px;
+}
+
+/* =========================================
+   15. BATAFSIL MA'LUMOT OYNASI
+========================================= */
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    background: rgba(35,23,17,0.75);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 450px;
+    position: relative;
+    text-align: center;
+    max-height: 85vh;
+    overflow-y: auto;
+    border: 1px solid var(--border);
+    box-shadow: 0 15px 45px rgba(0,0,0,0.25);
+    animation: modalAppear 0.25s ease;
+}
+
+@keyframes modalAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.close-modal {
+    position: absolute;
+    right: 18px;
+    top: 10px;
+    font-size: 30px;
+    cursor: pointer;
+    color: var(--muted);
+}
+
+.close-modal:hover {
+    color: var(--red);
+}
+
+#modalBookInfo img {
+    width: 180px;
+    height: 220px;
+    object-fit: contain;
+    margin: 15px auto;
+}
+
+#modalBookInfo h2 {
+    color: var(--dark);
+    margin-bottom: 15px;
+}
+
+#modalBookInfo p {
+    margin: 10px 0;
+    color: var(--muted);
+    font-size: 16px;
+}
+
+/* =========================================
+   16. LOGIN VA RO'YXATDAN O'TISH
+========================================= */
+
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+    padding: 30px 15px;
+    background: #F1E6D5;
+}
+
+.auth-box {
+    width: 100%;
+    max-width: 460px;
+    background: var(--white);
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+    text-align: center;
+    border: 1px solid var(--border);
+}
+
+.auth-box h2 {
+    color: var(--dark);
+    font-family: Georgia, serif;
+    font-size: 26px;
+    margin-bottom: 15px;
+}
+
+.auth-box h3 {
+    color: var(--wood);
+    font-size: 20px;
+    margin: 18px 0 12px;
+}
+
+.auth-box p {
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.auth-box input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.auth-box button {
+    width: 100%;
+    padding: 14px;
+    background: var(--wood);
+    color: white;
+    border-radius: 8px;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.auth-box button:hover {
+    background: var(--dark);
+}
+
+.auth-box hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 20px 0;
+}
+
+#authMessage {
+    margin-top: 12px;
+    font-weight: bold;
+    color: var(--red);
+}
+
+/* =========================================
+   17. QIDIRUV TAKLIFLARI
+========================================= */
+
+.search-suggestions {
+    display: none;
+    width: 100%;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-top: 5px;
+    box-shadow: 0 8px 20px rgba(53,37,29,0.13);
+    overflow: hidden;
+    position: relative;
+    z-index: 10;
+}
+
+.suggestion-item {
+    padding: 12px 15px;
+    cursor: pointer;
+    border-bottom: 1px solid #EEE2D1;
+    color: var(--dark);
+    font-size: 14px;
+}
+
+.suggestion-item:hover {
+    background: #F1E6D5;
+}
+
+.suggestion-item:last-child {
+    border-bottom: none;
+}
+
+/* =========================================
+   18. FOOTER
+========================================= */
+
+footer {
+    background: linear-gradient(120deg, #35251D, #513827);
+    color: var(--cream);
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 40px;
+    border-top: 5px solid var(--wood);
+}
+
+footer p {
+    font-size: 14px;
+}
+
+/* =========================================
+   19. TOAST XABARNOMALARI
+========================================= */
+
+.toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 99999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.toast {
+    min-width: 250px;
+    max-width: 350px;
+    padding: 14px 20px;
+    border-radius: 10px;
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.2);
+    animation: toastAppear 0.3s ease;
+}
+
+.toast.success {
+    background: #69734C;
+}
+
+.toast.error {
+    background: #B7473E;
+}
+
+.toast.info {
+    background: #76513B;
+}
+
+@keyframes toastAppear {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* =========================================
+   20. RESPONSIVE DIZAYN
+========================================= */
+
+@media (max-width: 768px) {
+    .container {
+        margin: 25px 12px;
+        padding: 25px;
+    }
+
+    .statistics {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    header {
+        padding: 30px 15px;
+    }
+
+    .header-title h1 {
+        font-size: 28px;
+    }
+}
+
+@media (max-width: 600px) {
+    .header-title h1 {
+        font-size: 23px;
+    }
+
+    .header-title p {
+        font-size: 14px;
+    }
+
+    .container {
+        padding: 18px;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+
+    #bookList {
+        grid-template-columns: 1fr;
+        padding: 15px;
+        border-width: 5px;
+    }
+
+    #bookList .book-card img {
+        height: 250px;
+    }
+
+    .statistics {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-statistics {
+        flex-direction: column;
+    }
+
+    button {
+        padding: 12px 16px;
+    }
+
+    .auth-box {
+        padding: 25px 20px;
+    }
+
+    .profile-card {
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .profile-avatar {
+        width: 45px;
+        height: 45px;
+        min-width: 45px;
+        font-size: 22px;
+    }
+
+    #profileUsername {
+        font-size: 14px;
+    }
+
+    #logoutButton {
+        padding: 9px 11px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 400px) {
+    .header-title h1 {
+        font-size: 20px;
+    }
+
+    .profile-card {
+        flex-wrap: wrap;
+    }
+
+    .book-card {
+        padding: 15px;
+    }
+}
